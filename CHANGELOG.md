@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.7.4
-- deliver phase 9: says when a merged branch is kept (work continues on it, the user decided so, it is long-lived) and that a PR stacked on it is retargeted before deleting. The phase only said "merged branches deleted", so following it literally could remove a branch the user meant to keep or close a stacked PR.
+- defaults: rule `vcs/[merged-means-deleted]` says when a merged branch is kept (head of another open PR or work continues on it, the user decided so, it is long-lived) and that a PR stacked on it is retargeted before deleting. It ordered deletion with no exceptions, so following it literally could remove a branch the user meant to keep, or close a stacked or promotion PR. Phase 9 points to the rule, reports each branch kept, and does not force-delete a squash-merged branch that has commits after the merge.
 
 ## 0.7.3
 From two resumed runs (one picking up a task another harness left, one resuming at a dated wait).

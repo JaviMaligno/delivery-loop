@@ -62,7 +62,7 @@ Rules:
 - [env-files] Copy untracked env files into the workspace before running anything that needs them.
 - [check-branch] Check the current branch right before each commit.
 - [backup-push] Orchestrator pushes the branch as soon as it has commits worth keeping; subagents commit, never push.
-- [merged-means-deleted] After a verified merge: delete remote+local branch, remove workspace.
+- [merged-means-deleted] Once a branch is merged into its last target for this task (verified at the host): delete it, remote and local, and remove its workspace. Keep it only if (a) it is the head of another open PR, or planned work continues on it; (b) the user decided to keep that branch; or (c) it is long-lived: the integration or production branch, or one the profile, the repo's docs or its protection treat as permanent. Base of another open PR → retarget that PR to the branch this one merged into, check the new base at the host, then delete.
 - [delivery-dir] Task file, spec, gaps, plan, QA plan and evidence of a task live in `vcs.delivery-dir`: outside every working tree (never versioned, never pushed, survives workspace removal, shared by worktrees). A profile may point it into the tree only when delivery files are meant to be versioned.
 
 ## ci
