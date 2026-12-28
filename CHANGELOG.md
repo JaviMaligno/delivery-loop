@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.4
+- deliver phase 9: says when a merged branch is kept (work continues on it, the user decided so, it is long-lived) and that a PR stacked on it is retargeted before deleting. The phase only said "merged branches deleted", so following it literally could remove a branch the user meant to keep or close a stacked PR.
+
 ## 0.7.3
 From two resumed runs (one picking up a task another harness left, one resuming at a dated wait).
 - `task_log.py`: after an owner change, phases 6 and 7 need a re-merge saved after that change (a resumed run passed the check with the previous session's merge); `--owner` takes an addressable session name, not a description (a run wrote one, so "is the owner alive" could not be checked); `--note <section> <text>` writes timed lines outside the log (runs closed waits and escalations with hand-typed times).
